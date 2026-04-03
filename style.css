@@ -1,0 +1,262 @@
+/* =============================================
+   Purple Dragon Expense Tracker - Stylesheet
+   ============================================= */
+ 
+/* 1. Base */
+body {
+    background-color: #f3e5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+ 
+/* 2. Main container */
+.container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(106, 27, 154, 0.15);
+    border: 3px solid #7b1fa2;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+ 
+/* 3. Headings */
+h1 {
+    color: #4a148c;
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+ 
+h3 {
+    color: #4a148c;
+    margin: 10px 0;
+}
+ 
+/* 4. Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 2px solid #e1bee7;
+    border-radius: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    display: block;
+    transition: border-color 0.2s;
+}
+ 
+input:focus, select:focus, textarea:focus {
+    border-color: #7b1fa2;
+    outline: none;
+}
+ 
+textarea {
+    height: 80px;
+    resize: none;
+}
+ 
+/* 5. Add button */
+#add-btn {
+    width: 100%;
+    background-color: #7b1fa2;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+ 
+#add-btn:hover { background-color: #9c27b0; }
+#add-btn:active { transform: scale(0.98); }
+ 
+/* 6. Filter */
+.filter-section {
+    margin: 20px 0 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e1bee7;
+    color: #6a1b9a;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+ 
+.filter-section select {
+    margin-bottom: 0;
+    width: auto;
+    flex: 1;
+}
+ 
+/* 7. Status message */
+#status-msg {
+    font-size: 0.9rem;
+    min-height: 20px;
+    text-align: center;
+    color: #7b1fa2;
+    margin: 5px 0;
+}
+ 
+/* 8. Expense list */
+#expense-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+ 
+#expense-list li {
+    background: #fdf7ff;
+    border: 1px solid #e1bee7;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+}
+ 
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+ 
+#expense-list li .info { flex: 1; }
+#expense-list li .info strong { color: #4a148c; }
+#expense-list li .info small  { color: #888; }
+ 
+#expense-list li .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+ 
+#expense-list li .actions strong {
+    color: #6a1b9a;
+    font-size: 1rem;
+}
+ 
+/* 9. Action buttons (Edit / Delete) */
+.edit-btn, .delete-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: opacity 0.2s;
+}
+ 
+.edit-btn   { background: #e1bee7; color: #4a148c; }
+.delete-btn { background: #fce4ec; color: #c62828; }
+.edit-btn:hover, .delete-btn:hover { opacity: 0.75; }
+ 
+/* 10. Totals */
+.total-section {
+    border-top: 2px solid #e1bee7;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+ 
+#monthly-trend {
+    font-style: italic;
+    color: #7b1fa2;
+    margin: 5px 0;
+}
+ 
+/* 11. Monthly table */
+.trend-section {
+    margin-top: 20px;
+    border-top: 2px solid #e1bee7;
+    padding-top: 15px;
+}
+ 
+#monthly-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+ 
+#monthly-table th, #monthly-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1bee7;
+}
+ 
+#monthly-table th {
+    color: #4a148c;
+    font-weight: bold;
+}
+ 
+/* 12. Modal overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;                         /* shorthand for top/right/bottom/left: 0 */
+    background: rgba(74, 20, 140, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
+}
+ 
+/* 13. Modal box */
+.modal-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    width: 90%;
+    max-width: 420px;
+    border: 3px solid #7b1fa2;
+    box-shadow: 0 10px 40px rgba(106, 27, 154, 0.3);
+}
+ 
+.modal-box h2 {
+    color: #4a148c;
+    margin-top: 0;
+}
+ 
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+ 
+#save-edit-btn {
+    flex: 1;
+    background: #7b1fa2;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+ 
+#save-edit-btn:hover { background: #9c27b0; }
+ 
+#cancel-edit-btn {
+    flex: 1;
+    background: #f3e5f5;
+    color: #4a148c;
+    border: 2px solid #e1bee7;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+ 
+/* 14. Mobile responsiveness */
+@media (max-width: 480px) {
+    body { padding: 10px; }
+    .container { border-radius: 15px; padding: 15px; }
+}

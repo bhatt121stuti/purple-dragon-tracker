@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Dragon Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div class="container">
+        <h1>💜 Purple Dragon Tracker</h1>
+ 
+        <!-- ADD EXPENSE FORM -->
+        <div class="input-section">
+            <input type="text" id="title" placeholder="Item Title">
+            <select id="category">
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Fun">🎮 Fun</option>
+                <option value="Other">✨ Other</option>
+            </select>
+            <input type="number" id="amount" placeholder="Amount ($)" min="0" step="0.01">
+            <input type="date" id="date">
+            <textarea id="description" placeholder="Short description..."></textarea>
+            <button id="add-btn">Add to Hoard!</button>
+        </div>
+ 
+        <!-- FILTER + TOTALS -->
+        <div class="filter-section">
+            <label for="filter-category">View Category:</label>
+            <select id="filter-category">
+                <option value="All">All Categories</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Fun">🎮 Fun</option>
+                <option value="Other">✨ Other</option>
+            </select>
+        </div>
+ 
+        <!-- STATUS MESSAGE (shows errors/success) -->
+        <p id="status-msg"></p>
+ 
+        <!-- EXPENSE LIST -->
+        <ul id="expense-list"></ul>
+ 
+        <!-- TOTALS + TREND -->
+        <div class="total-section">
+            <h3>Showing Total: $<span id="total-amount">0.00</span></h3>
+            <p id="monthly-trend"></p>
+        </div>
+ 
+        <!-- MONTHLY BREAKDOWN TABLE -->
+        <div class="trend-section">
+            <h3>📅 Monthly Breakdown</h3>
+            <table id="monthly-table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total Spent</th>
+                    </tr>
+                </thead>
+                <tbody id="monthly-body"></tbody>
+            </table>
+        </div>
+    </div>
+ 
+    <!-- EDIT MODAL (hidden by default, shown when user clicks Edit) -->
+    <!-- A modal is a popup window layered over the page — no page reload needed -->
+    <div id="edit-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h2>✏️ Edit Expense</h2>
+            <!-- Hidden input stores the ID of the item being edited -->
+            <input type="hidden" id="edit-id">
+            <input type="text" id="edit-title" placeholder="Title">
+            <select id="edit-category">
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Fun">🎮 Fun</option>
+                <option value="Other">✨ Other</option>
+            </select>
+            <input type="number" id="edit-amount" placeholder="Amount ($)" min="0" step="0.01">
+            <input type="date" id="edit-date">
+            <textarea id="edit-description" placeholder="Description..."></textarea>
+            <div class="modal-buttons">
+                <button id="save-edit-btn">💾 Save Changes</button>
+                <button id="cancel-edit-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
