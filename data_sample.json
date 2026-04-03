@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1712234567890,
+    "title": "Coffee",
+    "category": "Food",
+    "amount": 5.50,
+    "date": "2026-04-01",
+    "description": "Morning latte"
+  },
+  {
+    "id": 1712234567891,
+    "title": "Bus Fare",
+    "category": "Transport",
+    "amount": 3.20,
+    "date": "2026-04-02",
+    "description": "To campus"
+  }
+]
